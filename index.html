@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ABND Fantasy Football Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="crt-on">
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <header class="arcade-header">
+    <div class="brand">
+      <div class="neon-badge">1994 EDITION • INSERT COIN</div>
+      <h1>ABND <span>ARCADE</span></h1>
+      <p class="subtitle">10 Managers • Zero Mercy • Official League Hall of Shame</p>
+    </div>
+    <div class="header-controls">
+      <button id="btnRoster" class="neon-btn cyan">Manager Bios</button>
+      <button id="btnCrt" class="neon-btn pink">CRT: ON</button>
+      <button id="btnMute" class="neon-btn gold">SFX: ON</button>
+    </div>
+  </header>
+  <main id="hubView" class="arcade-floor">
+    <section class="marquee-banner">
+      <div class="ticker" id="tickerText">
+        🏆 LEADERBOARD ALERT: Tony (Italy America FC) holds the #1 seed • Mike won't stop flexing 2 rings • Bryan's playoff countdown has begun • Danny is still searching for a board he can break •
+      </div>
+    </section>
+    <section id="cabinetGrid" class="cabinet-grid"></section>
+  </main>
+  <div id="gameModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="cabinet-bezel">
+      <div class="game-hud">
+        <div class="hud-left">
+          <button id="btnExitGame" class="hud-btn">◀ FLOOR</button>
+          <span id="hudTitle" class="hud-title">GAME</span>
+        </div>
+        <div class="hud-center"><span id="hudStatus" class="hud-status">READY</span></div>
+        <div class="hud-right">
+          <span class="hud-label">SCORE</span><span id="hudScore" class="hud-score">0</span>
+          <span class="hud-label">BEST</span><span id="hudBest" class="hud-best">0</span>
+        </div>
+      </div>
+      <div class="stage-wrap">
+        <canvas id="gameCanvas" width="900" height="540"></canvas>
+        <div id="stageOverlay" class="stage-overlay"><div class="overlay-card" id="overlayCard"></div></div>
+      </div>
+      <div id="controlsHint" class="controls-hint">Tap / Click or use Arrow Keys + Spacebar</div>
+    </div>
+  </div>
+  <div id="rosterModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="roster-drawer">
+      <div class="roster-header">
+        <h2>ABND FIGHTER SELECT &amp; SCOUTING REPORT</h2>
+        <button id="btnCloseRoster" class="hud-btn">✕ CLOSE</button>
+      </div>
+      <div id="rosterGrid" class="roster-grid"></div>
+    </div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
